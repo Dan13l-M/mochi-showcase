@@ -63,7 +63,7 @@ Las pantallas pasan siempre por repositorios. Las reglas son funciones puras. La
 - **Datos sensibles.** Base cifrada con la llave en el almacén seguro; respaldos con AES-256-GCM.
 - **IA sin llave en la app.** La guarda un servidor FastAPI, que limita a 20 consultas al día por instalación.
 - **Migraciones.** La base va en la versión 35; cada cambio lleva migración y prueba.
-- **Pruebas.** 6,003 de la app en la integración del 26 de diciembre de 2026, más 115 de los widgets en Kotlin.
+- **Pruebas.** 6,005 de la app en la integración del 26 de diciembre de 2026, más 115 de los widgets en Kotlin.
 
 ## Hecha con
 

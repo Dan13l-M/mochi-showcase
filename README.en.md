@@ -63,7 +63,7 @@ Screens always go through repositories. The rules are pure functions. The only w
 - **Sensitive data.** Encrypted database with the key in secure storage; backups use AES-256-GCM.
 - **AI without a key in the app.** A FastAPI server holds it and allows 20 requests a day per install.
 - **Migrations.** The database is on version 35; every change ships with a migration and a test.
-- **Tests.** 6,003 for the app in the integration of 26 December 2026, plus 115 for the widgets in Kotlin.
+- **Tests.** 6,005 for the app in the integration of 26 December 2026, plus 115 for the widgets in Kotlin.
 
 ## Built with
 
