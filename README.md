@@ -27,11 +27,11 @@ Arriba, tema Matcha con tarjetas de Fieltro; abajo, Nocturno con Burbujas. Finan
 |---|---|
 | Hoy y Agenda | Tareas con pasos, repetición y aviso; calendario mexicano con festivos y efemérides |
 | Finanzas | Cuentas, gastos, tarjetas, compras a meses, apartados e inversiones |
-| Medicamentos | Cada tantas horas, a horas fijas o una vez al día, con un segundo aviso si no marcas la toma |
+| Medicamentos | Cada tantas horas, a horas fijas o una vez al día, con un segundo aviso si no marcas la toma; en los últimos días dice cuánto falta |
 | Gimnasio | Rutinas, 1,034 ejercicios, descansos, progreso y propuesta de peso |
 | Mochi | Experiencia, niveles, racha y ropa por desbloquear |
 | Ciclo | Opcional y apagado de fábrica; se puede cerrar con huella o PIN |
-| Widgets | Cinco, con el tema de la app; tareas y tomas se marcan sin abrirla |
+| Widgets | Cinco, con el tema de la app; tareas y tomas se marcan sin abrirla; en Ajustes se ven antes de ponerlos |
 
 ## Cómo se usa
 
@@ -63,7 +63,7 @@ Las pantallas pasan siempre por repositorios. Las reglas son funciones puras. La
 - **Datos sensibles.** Base cifrada con la llave en el almacén seguro; respaldos con AES-256-GCM.
 - **IA sin llave en la app.** La guarda un servidor FastAPI, que limita a 20 consultas al día por instalación.
 - **Migraciones.** La base va en la versión 35; cada cambio lleva migración y prueba.
-- **Pruebas.** 5,993 de la app en la integración del 26 de diciembre de 2026, más 115 de los widgets en Kotlin.
+- **Pruebas.** 6,003 de la app en la integración del 26 de diciembre de 2026, más 115 de los widgets en Kotlin.
 
 ## Hecha con
 

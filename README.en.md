@@ -27,11 +27,11 @@ Top: the Matcha theme with Felt cards. Bottom: Night with Bubbles. Finance is mi
 |---|---|
 | Today and Calendar | Tasks with steps, repeats and reminders; Mexican calendar with holidays and observances |
 | Finance | Accounts, expenses, cards, instalments, savings pots and investments |
-| Medications | Every few hours, at set times or once a day, with a second reminder if a dose is not marked |
+| Medications | Every few hours, at set times or once a day, with a second reminder if a dose is not marked; in the last days it says how long is left |
 | Gym | Routines, 1,034 exercises, rest timers, progress and weight suggestions |
 | Mochi | Experience, levels, streak and clothes to unlock |
 | Cycle | Optional and off by default; can be locked with a fingerprint or PIN |
-| Widgets | Five, in the app's theme; tick tasks and doses without opening it |
+| Widgets | Five, in the app's theme; tick tasks and doses without opening it; preview them in Settings before adding them |
 
 ## How to use it
 
@@ -63,7 +63,7 @@ Screens always go through repositories. The rules are pure functions. The only w
 - **Sensitive data.** Encrypted database with the key in secure storage; backups use AES-256-GCM.
 - **AI without a key in the app.** A FastAPI server holds it and allows 20 requests a day per install.
 - **Migrations.** The database is on version 35; every change ships with a migration and a test.
-- **Tests.** 5,993 for the app in the integration of 26 December 2026, plus 115 for the widgets in Kotlin.
+- **Tests.** 6,003 for the app in the integration of 26 December 2026, plus 115 for the widgets in Kotlin.
 
 ## Built with
 
