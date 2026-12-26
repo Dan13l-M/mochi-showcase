@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de Mochi",
+    "locale": "es",
+    "output": "arquitectura.es.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Pantallas",
+      "sublabel": "Flutter · Riverpod",
+      "detail": "Hoy, Agenda, Finanzas, Mochi, Medicamentos y Gimnasio. Nunca hablan con la base directamente."
+    },
+    {
+      "id": "rules",
+      "type": "backend",
+      "label": "Reglas",
+      "sublabel": "Funciones puras",
+      "detail": "Presupuestos, XP, efemérides, tomas y progreso del gimnasio, sin interfaz ni base de datos."
+    },
+    {
+      "id": "repos",
+      "type": "backend",
+      "label": "Repositorios",
+      "sublabel": "Única puerta a los datos",
+      "detail": "Leen y escriben cada módulo; avisan a pantallas y plugins cuando algo cambia."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Base cifrada",
+      "sublabel": "Drift · SQLite",
+      "detail": "SQLite3MultipleCiphers. Todos los datos de la agenda viven aquí, en el teléfono."
+    },
+    {
+      "id": "key",
+      "type": "security",
+      "label": "Llave",
+      "sublabel": "Almacén seguro",
+      "detail": "Se crea en el primer arranque y se guarda en el almacén seguro de Android."
+    },
+    {
+      "id": "plugins",
+      "type": "backend",
+      "label": "Plugins propios",
+      "sublabel": "Kotlin",
+      "detail": "Tres: recordatorios, widgets y avisos en vivo."
+    },
+    {
+      "id": "android",
+      "type": "external",
+      "label": "Android",
+      "sublabel": "Avisos y widgets",
+      "detail": "Alarmas, notificaciones y pantalla de inicio."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "mochi-api",
+      "sublabel": "FastAPI · opcional",
+      "detail": "Solo para «Tarea con Mochi». Pide código de invitación."
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Accesos y consumo",
+      "detail": "Códigos y tokens como hash, y consultas por día. Nunca el texto que se escribe."
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "Modelo de IA",
+      "sublabel": "Proveedor externo",
+      "detail": "La llave del proveedor vive en el servidor, no en la app."
+    }
+  ],
+  "connections": [
+    {
+      "id": "use",
+      "from": "ui",
+      "to": "repos",
+      "label": "Lee y guarda",
+      "variant": "emphasis"
+    },
+    {
+      "id": "calc",
+      "from": "ui",
+      "to": "rules",
+      "label": "Calcula"
+    },
+    {
+      "id": "store",
+      "from": "repos",
+      "to": "db",
+      "label": "SQL cifrado",
+      "variant": "emphasis"
+    },
+    {
+      "id": "open",
+      "from": "key",
+      "to": "db",
+      "label": "Abre",
+      "variant": "security"
+    },
+    {
+      "id": "sync",
+      "from": "repos",
+      "to": "plugins",
+      "label": "Manda cambios"
+    },
+    {
+      "id": "show",
+      "from": "plugins",
+      "to": "android",
+      "label": "Programa y pinta"
+    },
+    {
+      "id": "ask",
+      "from": "ui",
+      "to": "api",
+      "label": "Solo al pedirlo",
+      "variant": "dashed"
+    },
+    {
+      "id": "quota",
+      "from": "api",
+      "to": "pg",
+      "label": "Revisa límite"
+    },
+    {
+      "id": "gen",
+      "from": "api",
+      "to": "llm",
+      "label": "Pide sugerencia",
+      "variant": "dashed"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Teléfono",
+      "wraps": [
+        "ui",
+        "rules",
+        "repos",
+        "db",
+        "key",
+        "plugins",
+        "android"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Servidor",
+      "wraps": [
+        "api",
+        "pg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local primero",
+      "items": [
+        "Todo funciona sin cuenta y sin internet.",
+        "La línea punteada es la única salida a la red."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Qué sale del teléfono",
+      "items": [
+        "Solo lo escrito en «Tarea con Mochi», y solo al pedirlo."
+      ]
+    }
+  ]
+}

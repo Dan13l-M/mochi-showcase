@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Un recordatorio, con la app cerrada",
+    "locale": "es",
+    "output": "recordatorio.es.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Tú",
+      "sublabel": "Teléfono"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "App",
+      "sublabel": "Flutter"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Base",
+      "sublabel": "Cifrada"
+    },
+    {
+      "id": "plugin",
+      "type": "backend",
+      "label": "Plugin",
+      "sublabel": "Kotlin, con cola"
+    },
+    {
+      "id": "os",
+      "type": "external",
+      "label": "Android",
+      "sublabel": "Alarmas y avisos"
+    }
+  ],
+  "messages": [
+    {
+      "id": "create",
+      "from": "user",
+      "to": "app",
+      "y": 160,
+      "label": "crea la tarea",
+      "variant": "emphasis"
+    },
+    {
+      "id": "save",
+      "from": "app",
+      "to": "db",
+      "y": 190,
+      "label": "guarda",
+      "variant": "default"
+    },
+    {
+      "id": "plan",
+      "from": "app",
+      "to": "plugin",
+      "y": 220,
+      "label": "manda avisos",
+      "variant": "default"
+    },
+    {
+      "id": "alarm",
+      "from": "plugin",
+      "to": "os",
+      "y": 250,
+      "label": "pone alarma",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fire",
+      "from": "os",
+      "to": "plugin",
+      "y": 310,
+      "label": "llega la hora",
+      "variant": "emphasis"
+    },
+    {
+      "id": "notify",
+      "from": "plugin",
+      "to": "os",
+      "y": 340,
+      "label": "publica aviso",
+      "variant": "default"
+    },
+    {
+      "id": "done",
+      "from": "user",
+      "to": "os",
+      "y": 400,
+      "label": "toca «Hecho»",
+      "variant": "emphasis"
+    },
+    {
+      "id": "queue",
+      "from": "os",
+      "to": "plugin",
+      "y": 430,
+      "label": "acción a la cola",
+      "variant": "default"
+    },
+    {
+      "id": "wake",
+      "from": "plugin",
+      "to": "app",
+      "y": 460,
+      "label": "arranca sin pantalla",
+      "variant": "dashed"
+    },
+    {
+      "id": "complete",
+      "from": "app",
+      "to": "db",
+      "y": 490,
+      "label": "completa la tarea",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ack",
+      "from": "app",
+      "to": "plugin",
+      "y": 520,
+      "label": "confirma",
+      "variant": "return"
+    }
+  ],
+  "segments": [
+    {
+      "from": 145,
+      "to": 265,
+      "label": "Programar"
+    },
+    {
+      "from": 295,
+      "to": 355,
+      "label": "Avisar"
+    },
+    {
+      "from": 385,
+      "to": 535,
+      "label": "Responder"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Nada se pierde",
+      "items": [
+        "La acción se guarda en la cola antes de atenderse."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Si algo falla a medias",
+      "items": [
+        "El aviso sale primero y se marca después: puede repetirse, no perderse."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "«Tarea con Mochi»: de la idea a la tarea",
+    "locale": "es",
+    "output": "tarea-con-mochi.es.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Tú",
+      "sublabel": "Decides al final"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "App",
+      "sublabel": "Flutter"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "mochi-api",
+      "sublabel": "FastAPI"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Límite diario"
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "Modelo de IA",
+      "sublabel": "Proveedor externo"
+    }
+  ],
+  "messages": [
+    {
+      "id": "write",
+      "from": "user",
+      "to": "app",
+      "y": 160,
+      "label": "escribe lo que necesita",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post",
+      "from": "app",
+      "to": "api",
+      "y": 190,
+      "label": "texto y token",
+      "variant": "security"
+    },
+    {
+      "id": "reserve",
+      "from": "api",
+      "to": "pg",
+      "y": 220,
+      "label": "aparta una consulta",
+      "variant": "default"
+    },
+    {
+      "id": "ok",
+      "from": "pg",
+      "to": "api",
+      "y": 250,
+      "label": "quedan 17",
+      "variant": "return"
+    },
+    {
+      "id": "prompt",
+      "from": "api",
+      "to": "llm",
+      "y": 310,
+      "label": "instrucciones y texto",
+      "variant": "emphasis"
+    },
+    {
+      "id": "draft",
+      "from": "llm",
+      "to": "api",
+      "y": 340,
+      "label": "borrador",
+      "variant": "return"
+    },
+    {
+      "id": "suggest",
+      "from": "api",
+      "to": "app",
+      "y": 380,
+      "label": "sugerencia válida",
+      "variant": "return"
+    },
+    {
+      "id": "preview",
+      "from": "app",
+      "to": "user",
+      "y": 410,
+      "label": "vista previa",
+      "variant": "return"
+    },
+    {
+      "id": "accept",
+      "from": "user",
+      "to": "app",
+      "y": 470,
+      "label": "«Usar esto»",
+      "variant": "emphasis"
+    }
+  ],
+  "segments": [
+    {
+      "from": 145,
+      "to": 265,
+      "label": "Pedir"
+    },
+    {
+      "from": 295,
+      "to": 425,
+      "label": "Generar"
+    },
+    {
+      "from": 455,
+      "to": 485,
+      "label": "Aceptar"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "La IA sugiere",
+      "items": [
+        "Nada entra a la agenda hasta aceptar y guardar."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Si el proveedor se cae",
+      "items": [
+        "La consulta apartada se devuelve y la app lo avisa."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Privacidad",
+      "items": [
+        "El servidor no guarda ni registra el texto.",
+        "El proveedor de IA sí puede conservarlo; la app lo avisa."
+      ]
+    }
+  ]
+}

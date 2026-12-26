@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mochi architecture",
+    "locale": "en",
+    "output": "arquitectura.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Screens",
+      "sublabel": "Flutter · Riverpod",
+      "detail": "Today, Calendar, Finance, Mochi, Medications and Gym. They never talk to the database directly."
+    },
+    {
+      "id": "rules",
+      "type": "backend",
+      "label": "Rules",
+      "sublabel": "Pure functions",
+      "detail": "Budgets, XP, holidays, doses and gym progress, with no UI or database."
+    },
+    {
+      "id": "repos",
+      "type": "backend",
+      "label": "Repositories",
+      "sublabel": "Only way to the data",
+      "detail": "They read and write each module, and tell screens and plugins when something changes."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Encrypted database",
+      "sublabel": "Drift · SQLite",
+      "detail": "SQLite3MultipleCiphers. All of the planner's data lives here, on the phone."
+    },
+    {
+      "id": "key",
+      "type": "security",
+      "label": "Key",
+      "sublabel": "Secure storage",
+      "detail": "Created on first launch and kept in Android's secure storage."
+    },
+    {
+      "id": "plugins",
+      "type": "backend",
+      "label": "Own plugins",
+      "sublabel": "Kotlin",
+      "detail": "Three: reminders, widgets and live updates."
+    },
+    {
+      "id": "android",
+      "type": "external",
+      "label": "Android",
+      "sublabel": "Alerts and widgets",
+      "detail": "Alarms, notifications and the home screen."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "mochi-api",
+      "sublabel": "FastAPI · optional",
+      "detail": "Only for \"Task with Mochi\". Needs an invite code."
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Access and usage",
+      "detail": "Codes and tokens as hashes, and requests per day. Never the text people write."
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "AI model",
+      "sublabel": "External provider",
+      "detail": "The provider's key lives on the server, not in the app."
+    }
+  ],
+  "connections": [
+    {
+      "id": "use",
+      "from": "ui",
+      "to": "repos",
+      "label": "Reads and saves",
+      "variant": "emphasis"
+    },
+    {
+      "id": "calc",
+      "from": "ui",
+      "to": "rules",
+      "label": "Computes"
+    },
+    {
+      "id": "store",
+      "from": "repos",
+      "to": "db",
+      "label": "Encrypted SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "open",
+      "from": "key",
+      "to": "db",
+      "label": "Unlocks",
+      "variant": "security"
+    },
+    {
+      "id": "sync",
+      "from": "repos",
+      "to": "plugins",
+      "label": "Sends changes"
+    },
+    {
+      "id": "show",
+      "from": "plugins",
+      "to": "android",
+      "label": "Schedules, draws"
+    },
+    {
+      "id": "ask",
+      "from": "ui",
+      "to": "api",
+      "label": "Only on request",
+      "variant": "dashed"
+    },
+    {
+      "id": "quota",
+      "from": "api",
+      "to": "pg",
+      "label": "Checks limit"
+    },
+    {
+      "id": "gen",
+      "from": "api",
+      "to": "llm",
+      "label": "Asks for a draft",
+      "variant": "dashed"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Phone",
+      "wraps": [
+        "ui",
+        "rules",
+        "repos",
+        "db",
+        "key",
+        "plugins",
+        "android"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Server",
+      "wraps": [
+        "api",
+        "pg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local first",
+      "items": [
+        "Everything works with no account and no internet.",
+        "The dashed line is the only way out to the network."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What leaves the phone",
+      "items": [
+        "Only what is typed in \"Task with Mochi\", and only on request."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "\"Task with Mochi\": from idea to task",
+    "locale": "en",
+    "output": "tarea-con-mochi.en.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "You decide"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "App",
+      "sublabel": "Flutter"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "mochi-api",
+      "sublabel": "FastAPI"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Daily limit"
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "AI model",
+      "sublabel": "External provider"
+    }
+  ],
+  "messages": [
+    {
+      "id": "write",
+      "from": "user",
+      "to": "app",
+      "y": 160,
+      "label": "writes what they need",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post",
+      "from": "app",
+      "to": "api",
+      "y": 190,
+      "label": "text and token",
+      "variant": "security"
+    },
+    {
+      "id": "reserve",
+      "from": "api",
+      "to": "pg",
+      "y": 220,
+      "label": "reserves one request",
+      "variant": "default"
+    },
+    {
+      "id": "ok",
+      "from": "pg",
+      "to": "api",
+      "y": 250,
+      "label": "17 left",
+      "variant": "return"
+    },
+    {
+      "id": "prompt",
+      "from": "api",
+      "to": "llm",
+      "y": 310,
+      "label": "instructions and text",
+      "variant": "emphasis"
+    },
+    {
+      "id": "draft",
+      "from": "llm",
+      "to": "api",
+      "y": 340,
+      "label": "draft",
+      "variant": "return"
+    },
+    {
+      "id": "suggest",
+      "from": "api",
+      "to": "app",
+      "y": 380,
+      "label": "valid suggestion",
+      "variant": "return"
+    },
+    {
+      "id": "preview",
+      "from": "app",
+      "to": "user",
+      "y": 410,
+      "label": "preview",
+      "variant": "return"
+    },
+    {
+      "id": "accept",
+      "from": "user",
+      "to": "app",
+      "y": 470,
+      "label": "\"Use this\"",
+      "variant": "emphasis"
+    }
+  ],
+  "segments": [
+    {
+      "from": 145,
+      "to": 265,
+      "label": "Ask"
+    },
+    {
+      "from": 295,
+      "to": 425,
+      "label": "Generate"
+    },
+    {
+      "from": 455,
+      "to": 485,
+      "label": "Accept"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "AI suggests",
+      "items": [
+        "Nothing enters the planner until you accept and save."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "If the provider is down",
+      "items": [
+        "The reserved request is given back and the app says so."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Privacy",
+      "items": [
+        "The server neither stores nor logs the text.",
+        "The AI provider may keep it; the app says so."
+      ]
+    }
+  ]
+}

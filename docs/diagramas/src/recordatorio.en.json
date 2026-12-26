@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "A reminder, with the app closed",
+    "locale": "en",
+    "output": "recordatorio.en.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "Phone"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "App",
+      "sublabel": "Flutter"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "Encrypted"
+    },
+    {
+      "id": "plugin",
+      "type": "backend",
+      "label": "Plugin",
+      "sublabel": "Kotlin, with a queue"
+    },
+    {
+      "id": "os",
+      "type": "external",
+      "label": "Android",
+      "sublabel": "Alarms and alerts"
+    }
+  ],
+  "messages": [
+    {
+      "id": "create",
+      "from": "user",
+      "to": "app",
+      "y": 160,
+      "label": "creates the task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "save",
+      "from": "app",
+      "to": "db",
+      "y": 190,
+      "label": "saves",
+      "variant": "default"
+    },
+    {
+      "id": "plan",
+      "from": "app",
+      "to": "plugin",
+      "y": 220,
+      "label": "sends reminders",
+      "variant": "default"
+    },
+    {
+      "id": "alarm",
+      "from": "plugin",
+      "to": "os",
+      "y": 250,
+      "label": "sets the alarm",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fire",
+      "from": "os",
+      "to": "plugin",
+      "y": 310,
+      "label": "time is up",
+      "variant": "emphasis"
+    },
+    {
+      "id": "notify",
+      "from": "plugin",
+      "to": "os",
+      "y": 340,
+      "label": "posts the alert",
+      "variant": "default"
+    },
+    {
+      "id": "done",
+      "from": "user",
+      "to": "os",
+      "y": 400,
+      "label": "taps \"Done\"",
+      "variant": "emphasis"
+    },
+    {
+      "id": "queue",
+      "from": "os",
+      "to": "plugin",
+      "y": 430,
+      "label": "action to the queue",
+      "variant": "default"
+    },
+    {
+      "id": "wake",
+      "from": "plugin",
+      "to": "app",
+      "y": 460,
+      "label": "starts with no screen",
+      "variant": "dashed"
+    },
+    {
+      "id": "complete",
+      "from": "app",
+      "to": "db",
+      "y": 490,
+      "label": "completes the task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ack",
+      "from": "app",
+      "to": "plugin",
+      "y": 520,
+      "label": "confirms",
+      "variant": "return"
+    }
+  ],
+  "segments": [
+    {
+      "from": 145,
+      "to": 265,
+      "label": "Schedule"
+    },
+    {
+      "from": 295,
+      "to": 355,
+      "label": "Alert"
+    },
+    {
+      "from": 385,
+      "to": 535,
+      "label": "Respond"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Nothing gets lost",
+      "items": [
+        "The action is saved to the queue before it is handled."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "If something fails midway",
+      "items": [
+        "The alert goes out first and is marked after: it may repeat, not vanish."
+      ]
+    }
+  ]
+}
