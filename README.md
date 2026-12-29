@@ -28,8 +28,8 @@ Arriba, tema Matcha con tarjetas de Fieltro; abajo, Nocturno con Burbujas. Finan
 | Hoy y Agenda | Tareas con pasos, repetición y aviso; calendario mexicano con festivos y efemérides |
 | Finanzas | Cuentas, gastos, tarjetas, compras a meses, apartados e inversiones |
 | Medicamentos | Cada tantas horas, a horas fijas o una vez al día, con un segundo aviso si no marcas la toma; en los últimos días dice cuánto falta |
-| Gimnasio | Rutinas, 1,034 ejercicios, descansos, progreso y propuesta de peso |
-| Mochi | Experiencia, niveles, racha y ropa por desbloquear |
+| Gimnasio | Rutinas, 1,034 ejercicios y los tuyos, descansos, progreso y propuesta de peso; el entreno se sigue desde la pantalla bloqueada |
+| Mochi | Experiencia, niveles, racha y ropa por desbloquear; color, cuerpo, cara y textura a tu gusto |
 | Ciclo | Opcional y apagado de fábrica; se puede cerrar con huella o PIN |
 | Widgets | Cinco, con el tema de la app; tareas y tomas se marcan sin abrirla; en Ajustes se ven antes de ponerlos |
 
@@ -62,8 +62,8 @@ Las pantallas pasan siempre por repositorios. Las reglas son funciones puras. La
 - **Avisos con la app cerrada.** La respuesta entra a una cola guardada en el teléfono antes de atenderse, así que no se pierde si el proceso muere.
 - **Datos sensibles.** Base cifrada con la llave en el almacén seguro; respaldos con AES-256-GCM.
 - **IA sin llave en la app.** La guarda un servidor FastAPI, que limita a 20 consultas al día por instalación.
-- **Migraciones.** La base va en la versión 35; cada cambio lleva migración y prueba.
-- **Pruebas.** 6,005 de la app en la integración del 26 de diciembre de 2026, más 115 de los widgets en Kotlin.
+- **Migraciones.** La base va en la versión 37; cada cambio lleva migración y prueba.
+- **Pruebas.** 6,315 de la app en la integración del 28 de diciembre de 2026, más 115 de los widgets en Kotlin.
 
 ## Hecha con
 
@@ -71,7 +71,7 @@ Flutter, Dart, Riverpod, Drift, SQLite3MultipleCiphers, Kotlin, Python, FastAPI 
 
 ## Estado
 
-En desarrollo, versión 1.16.0 para Android. Aún no está en Google Play. Faltan la sincronización, el diseño completo para tablet y iOS.
+En desarrollo, versión 1.18.0 para Android. Aún no está en Google Play. Faltan la sincronización, el diseño completo para tablet y iOS.
 
 ---
 
